@@ -1,4 +1,4 @@
-const CACHE_NAME = 'photobooth-asyricame-v8';
+const CACHE_NAME = 'photobooth-asyricame-v9';
 const APP_SHELL = [
   '/',
   '/aplikasi-photobooth.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   '/assets/logo.png',
   '/assets/logo-192.png',
   '/assets/logo-512.png',
+  '/assets/hero-logo.png',
   '/assets/frames/the1975-data.js',
   '/assets/frames/the1975-overlay.png',
   '/assets/frames/the1975-preview.jpg',
