@@ -233,18 +233,18 @@ test('4. Checkout Simulasi, Idempotensi, Akses Premium + HD, dan Reset Demo (BE-
   });
   const token = loginRes.json.data.token;
 
-  // Cek /api/plans menyertakan is_simulation: true (BE-14)
+  // Cek /api/plans menyertakan is_simulation: true (BE-14) dan 4 paket baru
   const plansRes = await apiRequest('/api/plans');
   assert.equal(plansRes.status, 200);
   assert.equal(plansRes.json.data.is_simulation, true);
-  assert.equal(plansRes.json.data.plans.length, 2);
+  assert.equal(plansRes.json.data.plans.length, 4);
 
   // SEC-06: Mengirim nomor kartu asli ditolak 400
   const cardDataRes = await apiRequest('/api/subscriptions/checkout', {
     method: 'POST',
     token,
     body: {
-      plan_code: 'monthly',
+      plan_code: 'silver_1m',
       method: 'card',
       card_number: '4111222233334444',
     },
@@ -252,12 +252,12 @@ test('4. Checkout Simulasi, Idempotensi, Akses Premium + HD, dan Reset Demo (BE-
   assert.equal(cardDataRes.status, 400);
   assert.equal(cardDataRes.json.error.code, 'REAL_PAYMENT_DATA_FORBIDDEN');
 
-  // Checkout dummy Rp19.000/bulan via QRIS -> 201
+  // Checkout dummy Silver pack 1m (Rp20.000) via QRIS -> 201
   const checkoutRes = await apiRequest('/api/subscriptions/checkout', {
     method: 'POST',
     token,
     body: {
-      plan_code: 'monthly',
+      plan_code: 'silver_1m',
       method: 'qris',
     },
   });
@@ -265,14 +265,14 @@ test('4. Checkout Simulasi, Idempotensi, Akses Premium + HD, dan Reset Demo (BE-
   assert.equal(checkoutRes.json.data.is_simulation, true);
   assert.equal(checkoutRes.json.data.tier, 'premium');
   assert.equal(checkoutRes.json.data.payment.status, 'simulated_success');
-  assert.equal(checkoutRes.json.data.payment.amount_idr, 19000);
+  assert.equal(checkoutRes.json.data.payment.amount_idr, 20000);
 
   // BE-13: Checkout kedua saat masih aktif ditolak 409 (tidak tumpang tindih)
   const duplicateCheckoutRes = await apiRequest('/api/subscriptions/checkout', {
     method: 'POST',
     token,
     body: {
-      plan_code: 'yearly',
+      plan_code: 'platinum_1y',
       method: 'ewallet',
     },
   });

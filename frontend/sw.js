@@ -1,8 +1,11 @@
-const CACHE_NAME = 'photobooth-asyricame-v4';
+const CACHE_NAME = 'photobooth-asyricame-v8';
 const APP_SHELL = [
   '/',
   '/aplikasi-photobooth.html',
   '/manifest.webmanifest',
+  '/assets/logo.png',
+  '/assets/logo-192.png',
+  '/assets/logo-512.png',
   '/assets/frames/the1975-data.js',
   '/assets/frames/the1975-overlay.png',
   '/assets/frames/the1975-preview.jpg',
@@ -18,6 +21,18 @@ const APP_SHELL = [
   '/assets/frames/cowgirl-preview.jpg',
   '/assets/frames/canon_vinyl-overlay.png',
   '/assets/frames/canon_vinyl-preview.jpg',
+  '/assets/frames/memories_pin-overlay.png',
+  '/assets/frames/memories_pin-preview.jpg',
+  '/assets/frames/airplane_ticket-overlay.png',
+  '/assets/frames/airplane_ticket-preview.jpg',
+  '/assets/frames/spongebob-overlay.png',
+  '/assets/frames/spongebob-preview.jpg',
+  '/assets/frames/cinema_ticket-overlay.png',
+  '/assets/frames/cinema_ticket-preview.jpg',
+  '/assets/frames/hollywood-overlay.png',
+  '/assets/frames/hollywood-preview.jpg',
+  '/assets/frames/asyricame_news-overlay.png',
+  '/assets/frames/asyricame_news-preview.jpg',
 ];
 
 self.addEventListener('install', (event) => {

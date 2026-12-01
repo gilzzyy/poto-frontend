@@ -3,11 +3,13 @@
 -- Acuan tunggal: BRD v1.0 Bab 6.1, PRD v1.0 Bab 5/6/8, dan Frontend Photobooth
 -- ============================================================================
 
--- 1. Paket Langganan Simulasi (2 Paket: Bulanan Rp19.000 & Tahunan Rp149.000)
+-- 1. Paket Langganan Simulasi (4 Paket: Silver 1m, Gold 3m, Premium 6m, Platinum 1yrs)
 INSERT INTO subscription_plans (code, name, price_idr, duration_days, is_simulation, is_active)
 VALUES
-  ('monthly', 'Paket Bulanan (Simulasi)', 19000, 30, true, true),
-  ('yearly', 'Paket Tahunan (Simulasi)', 149000, 365, true, true)
+  ('silver_1m', 'Silver pack 1m', 20000, 30, true, true),
+  ('gold_3m', 'Gold pack 3m', 55000, 90, true, true),
+  ('premium_6m', 'Premium 6m', 110000, 180, true, true),
+  ('platinum_1y', 'Platinum 1yrs', 200000, 365, true, true)
 ON CONFLICT (code) DO UPDATE SET
   name = EXCLUDED.name,
   price_idr = EXCLUDED.price_idr,

@@ -173,7 +173,10 @@ async function updateSession(sessionId, currentUser, body = {}) {
       : 'free';
 
   const template = await db.findTemplateByIdOrCode(session.template_id);
-  const maxPhotos = template?.photo_count || 4;
+  const currentFrame = (body.frame_id || body.frame_code || session.frame_id)
+    ? await db.findTemplateByIdOrCode(body.frame_id || body.frame_code || session.frame_id)
+    : null;
+  const maxPhotos = Math.max(template?.photo_count || 4, currentFrame?.photo_count || 0);
 
   const updates = {};
 

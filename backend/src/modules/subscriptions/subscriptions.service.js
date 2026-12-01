@@ -46,7 +46,7 @@ async function checkoutSimulation(currentUser, body = {}) {
     throw new AppError(
       400,
       'PLAN_REQUIRED',
-      "Pilih paket simulasi terlebih dahulu ('monthly' atau 'yearly')."
+      "Pilih paket simulasi terlebih dahulu ('silver_1m', 'gold_3m', 'premium_6m', atau 'platinum_1y')."
     );
   }
 

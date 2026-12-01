@@ -6,6 +6,7 @@ const {
   SEED_TEMPLATES,
   SEED_FILTERS,
   SEED_STICKERS,
+  normalizePlanKey,
   normalizeTemplateKey,
   normalizeFilterKey,
   normalizeStickerKey,
@@ -91,9 +92,7 @@ function normalizeUserRow(row) {
 
 function normalizePlanRow(row) {
   if (!row) return null;
-  let normalizedCode = row.code;
-  if (row.code === 'premium_monthly') normalizedCode = 'monthly';
-  if (row.code === 'premium_yearly') normalizedCode = 'yearly';
+  let normalizedCode = normalizePlanKey(row.code);
   return {
     ...row,
     db_code: row.code,
@@ -541,10 +540,16 @@ async function listActivePlans() {
 async function findPlanByIdOrCode(idOrCode) {
   if (!idOrCode) return null;
   const raw = String(idOrCode).trim();
+  const normalized = normalizePlanKey(raw);
   const plans = await listActivePlans();
   return (
     plans.find(
-      (p) => p.id === raw || p.code === raw || p.db_code === raw
+      (p) =>
+        p.id === raw ||
+        p.code === raw ||
+        p.code === normalized ||
+        p.db_code === raw ||
+        p.db_code === normalized
     ) || null
   );
 }
