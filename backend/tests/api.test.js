@@ -71,6 +71,31 @@ test('2. Auth register, login, /api/auth/me, dan /api/users/me (SEC-01, SEC-02, 
 
   const token = regRes.json.data.token;
 
+  // Validasi format email tidak valid ditolak 400
+  const badEmailRes = await apiRequest('/api/auth/register', {
+    method: 'POST',
+    body: {
+      email: 'bukan-email',
+      password: 'PasswordKuat123!',
+      display_name: 'Tes Email',
+    },
+  });
+  assert.equal(badEmailRes.status, 400);
+  assert.equal(badEmailRes.json.error.code, 'INVALID_EMAIL');
+
+  // Validasi konfirmasi kata sandi tidak cocok ditolak 400
+  const mismatchRes = await apiRequest('/api/auth/register', {
+    method: 'POST',
+    body: {
+      email: 'baru@photobooth.edu',
+      password: 'PasswordKuat123!',
+      confirm_password: 'BedaPassword123!',
+      display_name: 'Tes Konfirmasi',
+    },
+  });
+  assert.equal(mismatchRes.status, 400);
+  assert.equal(mismatchRes.json.error.code, 'PASSWORD_MISMATCH');
+
   // Duplikat email ditolak 409
   const dupRes = await apiRequest('/api/auth/register', {
     method: 'POST',
@@ -81,7 +106,18 @@ test('2. Auth register, login, /api/auth/me, dan /api/users/me (SEC-01, SEC-02, 
   });
   assert.equal(dupRes.status, 409);
 
-  // Login kembali
+  // Login dengan kata sandi salah ditolak 401
+  const wrongPassRes = await apiRequest('/api/auth/login', {
+    method: 'POST',
+    body: {
+      email: 'agil@photobooth.edu',
+      password: 'SalahPassword123!',
+    },
+  });
+  assert.equal(wrongPassRes.status, 401);
+  assert.equal(wrongPassRes.json.error.code, 'INVALID_CREDENTIALS');
+
+  // Login kembali dengan email & kata sandi benar
   const loginRes = await apiRequest('/api/auth/login', {
     method: 'POST',
     body: {

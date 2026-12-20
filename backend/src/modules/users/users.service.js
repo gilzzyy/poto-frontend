@@ -17,7 +17,7 @@ async function updateMyProfile(currentUser, body = {}) {
     throw new AppError(
       403,
       'TIER_MODIFICATION_FORBIDDEN',
-      'Status tier tidak dapat diubah secara langsung; tier diturunkan dari langganan aktif.'
+      'Status paket akun tidak dapat diubah secara langsung.'
     );
   }
 
@@ -43,7 +43,7 @@ async function updateMyProfile(currentUser, body = {}) {
       throw new AppError(
         400,
         'INVALID_AVATAR_PATH',
-        'avatar_path harus berupa string path Storage atau null.'
+        'Foto profil yang dikirim tidak valid.'
       );
     }
     updates.avatar_path = body.avatar_path ? body.avatar_path.trim() : null;
@@ -53,7 +53,7 @@ async function updateMyProfile(currentUser, body = {}) {
     throw new AppError(
       400,
       'EMPTY_UPDATE',
-      'Minimal satu field (display_name atau avatar_path) harus dikirim untuk diperbarui.'
+      'Tidak ada perubahan profil yang dikirim untuk diperbarui.'
     );
   }
 

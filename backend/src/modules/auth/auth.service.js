@@ -29,7 +29,7 @@ function sanitizeUserResponse(user, tier = 'free', activeSubscription = null) {
   };
 }
 
-async function register({ email, password, display_name }) {
+async function register({ email, password, confirm_password, display_name, name }) {
   if (!email || typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
     throw new AppError(400, 'INVALID_EMAIL', 'Format alamat email tidak valid.');
   }
@@ -38,21 +38,34 @@ async function register({ email, password, display_name }) {
     throw new AppError(
       400,
       'INVALID_PASSWORD',
-      'Password wajib diisi minimal 6 karakter.'
+      'Kata sandi wajib diisi minimal 6 karakter.'
+    );
+  }
+
+  if (confirm_password !== undefined && confirm_password !== password) {
+    throw new AppError(
+      400,
+      'PASSWORD_MISMATCH',
+      'Konfirmasi kata sandi tidak cocok.'
     );
   }
 
   const normalizedEmail = email.trim().toLowerCase();
   const existing = await db.findUserByEmail(normalizedEmail);
   if (existing) {
-    throw new AppError(409, 'EMAIL_ALREADY_EXISTS', 'Email sudah terdaftar.');
+    throw new AppError(
+      409,
+      'EMAIL_ALREADY_EXISTS',
+      'Email ini sudah terdaftar. Silakan masuk menggunakan akun tersebut.'
+    );
   }
 
-  // SEC-01: Hash password menggunakan bcrypt
+  // Hash kata sandi menggunakan bcrypt
   const password_hash = await bcrypt.hash(password, 10);
+  const rawName = display_name !== undefined ? display_name : name;
   const cleanDisplayName =
-    display_name && String(display_name).trim()
-      ? String(display_name).trim()
+    rawName && String(rawName).trim()
+      ? String(rawName).trim()
       : normalizedEmail.split('@')[0];
 
   const user = await db.createUser({
@@ -74,8 +87,12 @@ async function login({ email, password }) {
     throw new AppError(
       400,
       'VALIDATION_ERROR',
-      'Email dan password wajib diisi.'
+      'Email dan kata sandi wajib diisi.'
     );
+  }
+
+  if (!EMAIL_REGEX.test(email.trim())) {
+    throw new AppError(400, 'INVALID_EMAIL', 'Format alamat email tidak valid.');
   }
 
   const normalizedEmail = email.trim().toLowerCase();
@@ -84,7 +101,7 @@ async function login({ email, password }) {
     throw new AppError(
       401,
       'INVALID_CREDENTIALS',
-      'Email atau password salah.'
+      'Email atau kata sandi tidak sesuai.'
     );
   }
 
@@ -93,7 +110,7 @@ async function login({ email, password }) {
     throw new AppError(
       401,
       'INVALID_CREDENTIALS',
-      'Email atau password salah.'
+      'Email atau kata sandi tidak sesuai.'
     );
   }
 

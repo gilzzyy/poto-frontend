@@ -1,4 +1,4 @@
-const CACHE_NAME = 'photobooth-asyricame-v9';
+const CACHE_NAME = 'photobooth-asyricame-v11';
 const APP_SHELL = [
   '/',
   '/aplikasi-photobooth.html',

@@ -26,7 +26,7 @@ function extractBearerToken(req) {
     throw new AppError(
       401,
       'INVALID_AUTH_HEADER',
-      'Format header Authorization harus: Bearer <JWT>.'
+      'Sesi autentikasi tidak valid. Silakan masuk kembali.'
     );
   }
   return parts[1];
@@ -41,13 +41,13 @@ async function resolveUserFromToken(token) {
       throw new AppError(
         401,
         'TOKEN_EXPIRED',
-        'Sesi login (JWT) telah kedaluwarsa. Silakan login kembali.'
+        'Sesi akun Anda telah berakhir. Silakan masuk kembali.'
       );
     }
     throw new AppError(
       401,
       'INVALID_TOKEN',
-      'Token autentikasi (JWT) tidak valid.'
+      'Sesi akun tidak valid. Silakan masuk kembali.'
     );
   }
 
@@ -93,7 +93,7 @@ async function requireAuth(req, res, next) {
       throw new AppError(
         401,
         'UNAUTHORIZED',
-        'Endpoint ini membutuhkan autentikasi. Sertakan header Authorization: Bearer <JWT>.'
+        'Silakan masuk ke akun Anda terlebih dahulu untuk melanjutkan.'
       );
     }
     req.user = await resolveUserFromToken(token);

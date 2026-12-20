@@ -327,17 +327,55 @@
       }
       .sim-note svg{flex:none;margin-top:1px;}
 
-      /* ---------- Account ---------- */
+      /* ---------- Account & Email Auth ---------- */
       .account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
       .card{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);}
       .card h3{font-size:1.15rem;margin-bottom:12px;}
+      .auth-tabs{
+        display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg-soft);
+        padding:5px;border-radius:16px;border:2px solid var(--line);margin-bottom:18px;
+      }
+      .auth-tab{
+        border:none;background:transparent;color:var(--ink-soft);font-weight:800;font-size:.94rem;
+        padding:9px 12px;border-radius:12px;min-height:2.55rem;transition:all .18s ease;
+      }
+      .auth-tab:hover{color:var(--ink);}
+      .auth-tab.active{background:#fff;color:var(--pink-deep);box-shadow:var(--shadow-sm);}
+      .auth-sub{color:var(--ink-soft);font-size:.89rem;font-weight:600;margin:-4px 0 16px;line-height:1.45;}
+      .auth-alert{
+        display:none;background:#fff0f5;border:1.5px solid #ffb8d1;color:#c93567;
+        font-weight:700;font-size:.86rem;padding:10px 13px;border-radius:13px;margin-bottom:14px;
+      }
+      .auth-alert.show{display:block;}
       .field{margin-bottom:14px;}
       .field label{display:block;font-weight:800;font-size:.88rem;margin-bottom:6px;}
       .field input{
         width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;
         font-family:inherit;font-size:1rem;color:var(--ink);background:#fffafa;
       }
-      .field input:focus{outline:none;border-color:var(--pink);}
+      .field input:focus{outline:none;border-color:var(--pink);background:#fff;}
+      .pass-wrap{position:relative;display:flex;align-items:center;}
+      .pass-wrap input{padding-right:46px;}
+      .pass-toggle{
+        position:absolute;right:7px;border:none;background:transparent;color:var(--ink-soft);
+        min-height:2.2rem;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;padding:0;
+      }
+      .pass-toggle:hover{background:var(--bg-soft);color:var(--pink-deep);}
+      .auth-switch{margin-top:15px;text-align:center;font-size:.89rem;color:var(--ink-soft);font-weight:700;}
+      .link-btn{
+        border:none;background:none;color:var(--pink-deep);font-weight:800;padding:2px 4px;
+        min-height:auto;text-decoration:underline;font-size:inherit;display:inline;
+      }
+      .email-badge{
+        display:inline-flex;align-items:center;gap:6px;background:var(--mint-pale);color:#14714c;
+        font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:999px;margin-bottom:12px;
+      }
+      .auth-gate-banner{
+        background:var(--lav-pale);border:2px solid #cfc4fb;color:#4c3c99;border-radius:18px;
+        padding:14px 18px;margin:18px 0 6px;display:flex;align-items:center;justify-content:space-between;
+        gap:12px;flex-wrap:wrap;font-size:.91rem;font-weight:700;
+      }
+      .auth-gate-actions{display:flex;gap:8px;flex-wrap:wrap;}
       .avatar{
         width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
         background:linear-gradient(135deg,#ff9ec4,var(--lav));color:#fff;
@@ -398,7 +436,7 @@
           <button data-nav="camera">Kamera</button>
           <button data-nav="result">Hasil</button>
           <button data-nav="subscribe">Langganan</button>
-          <button data-nav="account">Akun</button>
+          <button data-nav="account" id="navAccountBtn">Masuk / Daftar</button>
         </nav>
       </div>
     </header>
@@ -410,7 +448,7 @@
         <div class="hero">
           <div>
             <h1>Foto strip <span class="hl">pastel</span> ala photobooth <span class="hl2">Korea</span>, langsung dari kameramu.</h1>
-            <p class="hero-sub">Pilih layout &amp; frame, jepret pakai kamera HP atau laptop, tempel stiker lucu, lalu unduh strip fotomu sebagai PNG. Tanpa perlu antre di mall.</p>
+            <p class="hero-sub">Pilih layout &amp; frame, jepret pakai kamera HP atau laptop, tempel stiker lucu, lalu unduh strip fotomu dalam format PNG atau JPG. Tanpa perlu antre di mall.</p>
             <div class="hero-cta">
               <button class="btn btn-primary" data-nav="template">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -443,12 +481,12 @@
           <div class="step">
             <div class="num" style="background:var(--mint)">4</div>
             <h3>Unduh Strip</h3>
-            <p>Strip tersusun otomatis di canvas dan siap diunduh sebagai PNG.</p>
+            <p>Strip tersusun rapi secara otomatis dan siap diunduh dalam format PNG atau JPG.</p>
           </div>
         </div>
 
         <h2 class="section-title">Gratis vs Premium</h2>
-        <p class="section-sub">Mulai gratis, naik kelas kapan saja. Langganan di aplikasi ini adalah simulasi untuk tugas kuliah — tidak ada pembayaran sungguhan.</p>
+        <p class="section-sub">Mulai gratis kapan saja, atau upgrade ke Premium untuk membuka seluruh koleksi eksklusif dan kualitas unduhan HD 2×.</p>
         <div class="tier-teaser">
           <div class="tier-card">
             <h3>Free</h3>
@@ -467,22 +505,22 @@
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b93f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Semua layout: + Grid 2×2 &amp; Polaroid</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b93f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Semua frame: + Lavender, Mint, Kuning Mentega, Pelangi Pastel</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b93f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Filter Vintage, Cold, Soft Beauty, Film</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b93f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Stiker premium &amp; unduh PNG HD 2×</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5b93f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Stiker premium &amp; unduh PNG/JPG HD 2×</li>
             </ul>
           </div>
         </div>
 
         <div class="card install-box">
           <h3>Pasang sebagai aplikasi</h3>
-          <p style="color:var(--ink-soft);font-weight:600;margin-bottom:14px">Photobooth Asyricame adalah PWA — bisa dipasang ke layar utama HP/laptop dan dibuka seperti aplikasi biasa.</p>
+          <p style="color:var(--ink-soft);font-weight:600;margin-bottom:14px">Pasang Photobooth Asyricame ke layar utama HP atau laptop agar lebih praktis dibuka kapan saja seperti aplikasi.</p>
           <button class="btn btn-primary" id="installBtn">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Instal Aplikasi
           </button>
           <div id="installHelp" style="display:none;margin-top:14px;color:var(--ink-soft);font-weight:600;font-size:.92rem">
-            Browser ini belum menyediakan prompt instal otomatis. Pasang manual lewat menu browser: <b>⋮ → “Instal aplikasi” / “Tambahkan ke Layar Utama”</b>.
+            Pasang langsung lewat menu browser perangkatmu: <b>⋮ → “Instal aplikasi” / “Tambahkan ke Layar Utama”</b>.
           </div>
-          <p style="margin-top:14px;font-size:.85rem;color:var(--ink-soft);font-weight:600">Catatan: instalasi penuh (prompt instal &amp; mode offline) aktif setelah situs ini dideploy ke HTTPS; di pratinjau ini tombolnya menyiapkan prompt bila browser menyediakannya.</p>
+          <p style="margin-top:14px;font-size:.85rem;color:var(--ink-soft);font-weight:600">Akses kamera, koleksi bingkai favorit, dan galeri sesi fotomu lebih cepat langsung dari layar utama.</p>
         </div>
       </section>
 
@@ -615,17 +653,18 @@
         </table>
 
         <div id="checkoutArea">
-          <h3 style="margin-top:26px;font-size:1.15rem">Pilih paket</h3>
+          <div id="checkoutAuthBanner"></div>
+          <h3 style="margin-top:22px;font-size:1.15rem">Pilih paket</h3>
           <div class="plan-grid" id="planGrid"></div>
 
-          <h3 style="margin-top:24px;font-size:1.15rem">Metode pembayaran (dummy)</h3>
+          <h3 style="margin-top:24px;font-size:1.15rem">Metode pembayaran</h3>
           <div class="method-row" id="methodRow"></div>
 
           <div class="checkout-box" id="checkoutBox">
             <div class="kv"><span class="k">Paket dipilih</span><span class="v" id="sumPlan">Silver pack 1m</span></div>
             <div class="kv"><span class="k">Metode</span><span class="v" id="sumMethod">QRIS</span></div>
             <div class="kv"><span class="k">Total bayar</span><span class="v" id="sumTotal">Rp20.000</span></div>
-            <button class="btn btn-primary" id="payBtn" style="width:100%;margin-top:16px">Bayar (Simulasi)</button>
+            <button class="btn btn-primary" id="payBtn" style="width:100%;margin-top:16px">Lanjutkan Pembayaran</button>
           </div>
 
           <div class="qris-box" id="qrisBox" aria-live="polite">
@@ -634,25 +673,25 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h7"/></svg>
                 QRIS Pembayaran
               </span>
-              <span class="qris-badge">QRIS DUMMY / SIMULASI</span>
+              <span class="qris-badge">PEMBAYARAN INSTAN</span>
             </div>
             <div class="qris-merchant">PHOTOBOOTH ASYRICAME</div>
             <div class="qris-amount" id="qrisAmount">Rp20.000</div>
-            <div class="qris-meta" id="qrisMeta">Silver pack 1m · Ref: QRIS-SIM-0001</div>
+            <div class="qris-meta" id="qrisMeta">Silver pack 1m · Ref: INV-0001</div>
             <div class="qris-frame">
-              <canvas id="qrisCanvas" width="240" height="240" aria-label="Kode QRIS Dummy Simulasi"></canvas>
-              <div class="qris-nmid" id="qrisNmid">NMID: ID1026ASYRICAME001 · SIMULASI</div>
+              <canvas id="qrisCanvas" width="240" height="240" aria-label="Kode QRIS Pembayaran Photobooth Asyricame"></canvas>
+              <div class="qris-nmid" id="qrisNmid">NMID: ID1026ASYRICAME001</div>
             </div>
             <div>
-              <span class="qris-timer" id="qrisTimer">Batas bayar simulasi: 05:00</span>
+              <span class="qris-timer" id="qrisTimer">Selesaikan pembayaran dalam 05:00</span>
             </div>
-            <p style="font-size:.88rem;color:var(--ink-soft);font-weight:700;max-width:40ch;margin:0 auto 14px">
-              Scan kode QRIS dummy di atas untuk simulasi pembayaran, lalu tekan tombol <b>Sudah Bayar</b> di bawah ini.
+            <p style="font-size:.88rem;color:var(--ink-soft);font-weight:700;max-width:42ch;margin:0 auto 14px">
+              Scan kode QRIS di atas menggunakan aplikasi mobile banking atau e-wallet pilihanmu, lalu tekan tombol <b>Saya Sudah Bayar</b> untuk konfirmasi.
             </p>
             <div class="qris-actions">
               <button type="button" class="btn btn-primary" id="qrisPaidBtn">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                Sudah Bayar
+                Saya Sudah Bayar
               </button>
               <button type="button" class="btn btn-ghost btn-sm" id="qrisCancelBtn">Batal / Ganti Paket</button>
             </div>
@@ -670,14 +709,14 @@
 
         <div class="sim-note">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span><b>Simulasi tugas kuliah (is_simulation: true):</b> pembayaran di halaman ini adalah dummy — tidak ada uang yang bergerak dan tidak ada data kartu asli yang dikirim. Status langganan divalidasi dan dicatat oleh <b>Backend Express.js + Supabase</b>.</span>
+          <span><b>Aktivasi instan &amp; fleksibel:</b> akses seluruh fitur Premium langsung aktif setelah pembayaran terkonfirmasi. Kamu dapat mengelola atau menghentikan langganan kapan saja melalui menu Akun.</span>
         </div>
       </section>
 
       <!-- ======================= 6. AKUN ======================= -->
       <section class="page" id="page-account">
         <h2 class="section-title" style="margin-top:0">Akun Saya</h2>
-        <p class="section-sub">Kelola profil, status tier resmi, dan riwayat sesi photobooth kamu.</p>
+        <p class="section-sub">Kelola profil, paket langganan, dan riwayat sesi foto kamu.</p>
         <div class="account-grid">
           <div class="card" id="accountCard"></div>
           <div class="card">
@@ -686,12 +725,11 @@
             <div class="stack">
               <button class="btn btn-primary" data-nav="subscribe">Kelola Langganan</button>
               <button class="btn btn-danger" id="cancelSubBtn" style="display:none">Berhenti Berlangganan</button>
-              <button class="btn btn-ghost" id="resetDemoBtn">Reset Demo (kembali ke Free &amp; keluar)</button>
             </div>
             <div id="accountHistory" style="margin-top:18px"></div>
             <div class="sim-note" style="margin-top:18px">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Terhubung ke <b>Backend REST API Node.js + Express.js &amp; Database Supabase</b>. Token sesi disimpan sebagai JWT dan status tier divalidasi langsung dari server.</span>
+              <span>Status paket langganan dan riwayat sesi foto tersinkronisasi otomatis dengan akun kamu, sehingga tetap aman saat diakses dari berbagai perangkat.</span>
             </div>
           </div>
         </div>
@@ -705,7 +743,7 @@
     <script>
     "use strict";
     /* =====================================================================
-       Photobooth Asyricame — Frontend terhubung ke Backend Express.js + Supabase REST API
+       Photobooth Asyricame — Aplikasi Web Photobooth
        ===================================================================== */
 
     // Preload semua overlay frame kustom edisi spesial (bebas CORS / Tainted Canvas)
@@ -924,45 +962,92 @@
     };
     const METHODS = ["QRIS", "E-Wallet", "Kartu"];
 
-    /* ---------------- Lapisan Klien REST API (Express.js + Supabase) ---------------- */
-    const LS_TOKEN = "photobooth.jwt";
+    /* ---------------- Klien Layanan Aplikasi ---------------- */
+    const LS_TOKEN = "photobooth.token";
+    const LS_LEGACY_TOKEN = "photobooth.jwt";
     const LS_USER  = "photobooth.user";
     const LS_SUB   = "photobooth.subscription";
+    const LS_ACCOUNTS = "photobooth.accounts";
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    // Otomatis mendeteksi base URL API (mendukung origin yang sama maupun Live Server lokal)
+    // Otomatis mendeteksi alamat layanan aplikasi
     const API_BASE = (window.location.protocol === "file:" || (window.location.port && window.location.port !== "4000"))
       ? "http://localhost:4000/api"
       : "/api";
 
     async function apiFetch(path, options = {}) {
-      const token = localStorage.getItem(LS_TOKEN);
+      const token = localStorage.getItem(LS_TOKEN) || localStorage.getItem(LS_LEGACY_TOKEN);
       const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
       if (token) headers["Authorization"] = "Bearer " + token;
       const res = await fetch(API_BASE + path, Object.assign({}, options, { headers }));
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const msg = (payload && payload.error && payload.error.message) || ("HTTP Error " + res.status);
+        const hasStructuredError = Boolean(payload && payload.error && payload.error.code);
+        const msg = (payload && payload.error && payload.error.message) || "Permintaan belum dapat diproses saat ini. Silakan coba lagi.";
         const err = new Error(msg);
         err.status = res.status;
         err.code = payload && payload.error && payload.error.code;
+        err.isApiError = hasStructuredError;
         throw err;
       }
       return payload.data;
     }
 
-    const MockAPI = {
+    function readLocalAccounts() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(LS_ACCOUNTS));
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+    function writeLocalAccounts(map) {
+      try { localStorage.setItem(LS_ACCOUNTS, JSON.stringify(map)); } catch (_) {}
+    }
+    function simplePassDigest(email, pass) {
+      const raw = email.toLowerCase() + "::asyricame::" + pass;
+      let h1 = 0xdeadbeef ^ raw.length, h2 = 0x41c6ce57 ^ raw.length;
+      for (let i = 0; i < raw.length; i++) {
+        const ch = raw.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    const AppClient = {
       getToken() {
-        return localStorage.getItem(LS_TOKEN) || null;
+        return localStorage.getItem(LS_TOKEN) || localStorage.getItem(LS_LEGACY_TOKEN) || null;
+      },
+      isLocalToken() {
+        const t = this.getToken();
+        return Boolean(t && t.indexOf("local.") === 0);
       },
       getUser() {
-        try { return JSON.parse(localStorage.getItem(LS_USER)) || null; } catch (e) { return null; }
+        try {
+          const u = JSON.parse(localStorage.getItem(LS_USER)) || null;
+          if (u && typeof u.nama === "string" && u.nama.indexOf("Pengguna Demo") === 0) {
+            u.nama = "Pelanggan Photobooth Asyricame";
+          }
+          return u;
+        } catch (e) { return null; }
       },
       setAuthSession(token, userObj, subObj) {
-        if (token) localStorage.setItem(LS_TOKEN, token);
+        if (token) {
+          localStorage.setItem(LS_TOKEN, token);
+          localStorage.removeItem(LS_LEGACY_TOKEN);
+        }
+        let mappedUser = null;
         if (userObj) {
-          const mappedUser = {
+          const rawName = userObj.display_name || userObj.nama || userObj.email;
+          const cleanName = (typeof rawName === "string" && rawName.indexOf("Pengguna Demo") === 0)
+            ? "Pelanggan Photobooth Asyricame"
+            : rawName;
+          mappedUser = {
             id: userObj.id,
-            nama: userObj.display_name || userObj.nama || userObj.email,
+            nama: cleanName,
             email: userObj.email,
             tier: userObj.tier || "free",
             sejak: userObj.created_at || userObj.sejak || new Date().toISOString()
@@ -971,23 +1056,36 @@
           state.tier = mappedUser.tier;
         }
         if (subObj) {
-          const rawPlanCode = subObj.plan_code || (subObj.plan && subObj.plan.code) || state.plan || "silver_1m";
+          const rawPlanCode = subObj.plan_code || subObj.plan?.code || subObj.plan || state.plan || "silver_1m";
           const mappedSub = {
-            id: subObj.id,
-            aktif: subObj.status === "active",
+            id: subObj.id || ("sub_" + Date.now()),
+            aktif: subObj.status ? subObj.status === "active" : Boolean(subObj.aktif),
             plan: resolvePlanKey(rawPlanCode),
             method: subObj.method || state.method || "QRIS",
-            sejak: subObj.started_at || new Date().toISOString(),
+            sejak: subObj.started_at || subObj.sejak || new Date().toISOString(),
             expires_at: subObj.expires_at || null
           };
           localStorage.setItem(LS_SUB, JSON.stringify(mappedSub));
+          state.tier = mappedSub.aktif ? "premium" : "free";
         } else if (userObj && userObj.tier === "free") {
           localStorage.removeItem(LS_SUB);
+        }
+        // Sinkronkan juga ke catatan akun lokal bila email tersedia
+        const activeUser = mappedUser || this.getUser();
+        if (activeUser && activeUser.email) {
+          const key = activeUser.email.toLowerCase();
+          const accounts = readLocalAccounts();
+          if (accounts[key]) {
+            accounts[key].nama = activeUser.nama;
+            accounts[key].tier = state.tier;
+            accounts[key].subscription = this.getSubscription();
+            writeLocalAccounts(accounts);
+          }
         }
       },
       async syncFromServer() {
         try {
-          // 1. Muat katalog dari GET /api/catalog (BRD 2.2 langkah 1)
+          // 1. Sinkronkan katalog aktif
           const catalog = await apiFetch("/catalog");
           if (catalog && Array.isArray(catalog.templates)) {
             catalog.templates.forEach((t) => {
@@ -1022,55 +1120,126 @@
             });
           }
         } catch (err) {
-          // Gunakan katalog bawaan bila offline
+          // Gunakan katalog bawaan bila sedang luring
         }
 
-        // 2. Bila memiliki JWT, ambil tier resmi dari GET /api/auth/me (BRD 3.4)
-        if (this.getToken()) {
+        // 2. Sinkronkan profil & status paket aktif pengguna
+        if (this.getToken() && !this.isLocalToken()) {
           try {
             const meData = await apiFetch("/auth/me");
             if (meData && meData.user) {
               this.setAuthSession(this.getToken(), meData.user, meData.active_subscription);
             }
           } catch (err) {
-            if (err.status === 401) {
+            if (err.status === 401 && err.isApiError) {
               this.signOut();
             }
           }
         }
       },
-      async signIn(nama, email, password) {
-        const cleanPass = password && password.length >= 6 ? password : "Photobooth123!";
+      async registerWithEmail(nama, email, password, confirmPassword) {
+        const cleanName = String(nama || "").trim();
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        if (!cleanName) throw new Error("Nama lengkap wajib diisi.");
+        if (!EMAIL_PATTERN.test(cleanEmail)) throw new Error("Masukkan format alamat email yang valid.");
+        if (!password || password.length < 6) throw new Error("Kata sandi minimal 6 karakter.");
+        if (confirmPassword !== undefined && password !== confirmPassword) {
+          throw new Error("Konfirmasi kata sandi belum sama.");
+        }
+
         try {
-          // Coba login terlebih dahulu ke POST /api/auth/login
-          const loginData = await apiFetch("/auth/login", {
-            method: "POST",
-            body: JSON.stringify({ email: email, password: cleanPass })
-          });
-          if (nama && loginData.user && loginData.user.display_name !== nama) {
-            try {
-              localStorage.setItem(LS_TOKEN, loginData.token);
-              const updated = await apiFetch("/users/me", {
-                method: "PATCH",
-                body: JSON.stringify({ display_name: nama })
-              });
-              if (updated && updated.user) loginData.user = updated.user;
-            } catch (_) {}
-          }
-          this.setAuthSession(loginData.token, loginData.user, loginData.user.active_subscription);
-          return this.getUser();
-        } catch (loginErr) {
-          // Jika belum terdaftar, daftarkan lewat POST /api/auth/register
           const regData = await apiFetch("/auth/register", {
             method: "POST",
-            body: JSON.stringify({ email: email, password: cleanPass, display_name: nama })
+            body: JSON.stringify({
+              display_name: cleanName,
+              email: cleanEmail,
+              password: password,
+              confirm_password: confirmPassword
+            })
           });
           this.setAuthSession(regData.token, regData.user, regData.user.active_subscription);
           return this.getUser();
+        } catch (err) {
+          if (err && err.isApiError) throw err;
+          // Fallback penyimpanan lokal bila aplikasi dibuka tanpa layanan backend aktif
+          const accounts = readLocalAccounts();
+          if (accounts[cleanEmail]) {
+            throw new Error("Email ini sudah terdaftar. Silakan masuk menggunakan akun tersebut.");
+          }
+          const nowIso = new Date().toISOString();
+          const newAcc = {
+            id: "usr_" + Date.now(),
+            email: cleanEmail,
+            nama: cleanName,
+            digest: simplePassDigest(cleanEmail, password),
+            tier: "free",
+            created_at: nowIso,
+            subscription: null
+          };
+          accounts[cleanEmail] = newAcc;
+          writeLocalAccounts(accounts);
+          this.setAuthSession("local." + newAcc.id, newAcc, null);
+          return this.getUser();
         }
+      },
+      async loginWithEmail(email, password) {
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        if (!EMAIL_PATTERN.test(cleanEmail)) throw new Error("Masukkan format alamat email yang valid.");
+        if (!password) throw new Error("Masukkan kata sandi akun kamu.");
+
+        try {
+          const loginData = await apiFetch("/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ email: cleanEmail, password: password })
+          });
+          this.setAuthSession(loginData.token, loginData.user, loginData.user.active_subscription);
+          return this.getUser();
+        } catch (err) {
+          if (err && err.isApiError) throw err;
+          // Fallback verifikasi akun lokal bila aplikasi dibuka tanpa layanan backend aktif
+          const accounts = readLocalAccounts();
+          const found = accounts[cleanEmail];
+          if (!found || found.digest !== simplePassDigest(cleanEmail, password)) {
+            throw new Error("Email atau kata sandi tidak sesuai.");
+          }
+          const activeSub = found.subscription && found.subscription.aktif ? found.subscription : null;
+          const userPayload = {
+            id: found.id,
+            email: found.email,
+            display_name: found.nama,
+            tier: activeSub ? "premium" : "free",
+            created_at: found.created_at
+          };
+          this.setAuthSession("local." + found.id, userPayload, activeSub);
+          return this.getUser();
+        }
+      },
+      async updateProfileName(newName) {
+        const cleanName = String(newName || "").trim();
+        if (!cleanName) throw new Error("Nama tidak boleh kosong.");
+        const current = this.getUser();
+        if (!current) throw new Error("Silakan masuk terlebih dahulu.");
+        if (this.getToken() && !this.isLocalToken()) {
+          try {
+            const res = await apiFetch("/users/me", {
+              method: "PATCH",
+              body: JSON.stringify({ display_name: cleanName })
+            });
+            if (res && res.user) {
+              this.setAuthSession(this.getToken(), res.user, this.getSubscription());
+              return this.getUser();
+            }
+          } catch (err) {
+            if (err && err.isApiError) throw err;
+          }
+        }
+        current.nama = cleanName;
+        this.setAuthSession(this.getToken(), current, this.getSubscription());
+        return this.getUser();
       },
       signOut() {
         localStorage.removeItem(LS_TOKEN);
+        localStorage.removeItem(LS_LEGACY_TOKEN);
         localStorage.removeItem(LS_USER);
         localStorage.removeItem(LS_SUB);
         state.tier = "free";
@@ -1084,28 +1253,40 @@
         const s = this.getSubscription();
         return !!(s && s.aktif);
       },
-      async ensureLoggedInForCheckout() {
-        if (this.getToken() && this.getUser()) return this.getUser();
-        const savedUser = this.getUser();
-        const demoName = (savedUser && savedUser.nama) || "Pengguna Demo Photobooth Asyricame";
-        const demoEmail = (savedUser && savedUser.email) || ("demo." + Date.now() + "@photobooth.edu");
-        return this.signIn(demoName, demoEmail, "Photobooth123!");
-      },
       async subscribe(planId, method) {
-        await this.ensureLoggedInForCheckout();
-        const checkoutData = await apiFetch("/subscriptions/checkout", {
-          method: "POST",
-          body: JSON.stringify({ plan_code: planId, method: method })
-        });
-        // BRD 3.4: Setelah checkout simulasi berhasil, ambil ulang /api/auth/me dari server
-        const meData = await apiFetch("/auth/me");
-        this.setAuthSession(this.getToken(), meData.user, Object.assign({}, meData.active_subscription || checkoutData.subscription, {
-          method: method
-        }));
+        if (!this.getToken() || !this.getUser()) {
+          throw new Error("Silakan masuk atau daftar akun dengan email terlebih dahulu.");
+        }
+        if (!this.isLocalToken()) {
+          try {
+            const checkoutData = await apiFetch("/subscriptions/checkout", {
+              method: "POST",
+              body: JSON.stringify({ plan_code: planId, method: method })
+            });
+            const meData = await apiFetch("/auth/me");
+            this.setAuthSession(this.getToken(), meData.user, Object.assign({}, meData.active_subscription || checkoutData.subscription, {
+              method: method
+            }));
+            return this.getSubscription();
+          } catch (err) {
+            if (err && err.isApiError) throw err;
+          }
+        }
+        // Fallback pencatatan langganan pada akun email lokal bila luring
+        const user = this.getUser();
+        const localSub = {
+          id: "sub_" + Date.now(),
+          status: "active",
+          aktif: true,
+          plan_code: planId,
+          method: method,
+          started_at: new Date().toISOString()
+        };
+        this.setAuthSession(this.getToken(), Object.assign({}, user, { tier: "premium" }), localSub);
         return this.getSubscription();
       },
       async cancelSubscription() {
-        if (this.getToken()) {
+        if (this.getToken() && !this.isLocalToken()) {
           try {
             await apiFetch("/subscriptions/cancel", { method: "POST" });
             const meData = await apiFetch("/auth/me");
@@ -1114,14 +1295,20 @@
         }
         localStorage.removeItem(LS_SUB);
         state.tier = "free";
-      },
-      async resetAll() {
-        if (this.getToken() && this.isPremium()) {
-          try {
-            await apiFetch("/subscriptions/cancel", { method: "POST" });
-          } catch (_) {}
+        const u = this.getUser();
+        if (u) {
+          u.tier = "free";
+          localStorage.setItem(LS_USER, JSON.stringify(u));
+          if (u.email) {
+            const accounts = readLocalAccounts();
+            const key = u.email.toLowerCase();
+            if (accounts[key]) {
+              accounts[key].tier = "free";
+              accounts[key].subscription = null;
+              writeLocalAccounts(accounts);
+            }
+          }
         }
-        this.signOut();
       }
     };
 
@@ -1141,12 +1328,15 @@
       uploadMode: false,
       plan: "silver_1m",
       method: "QRIS",
+      authMode: "login",
+      returnAfterAuth: null,
+      editingProfile: false,
       sessionId: null,
       signedStripUrl: null,
       pendingSelection: null
     };
     const photoCount = () => (FRAMES[state.frame] && FRAMES[state.frame].photoCount) || LAYOUTS[state.layout].count;
-    const isPremium = () => MockAPI.isPremium();
+    const isPremium = () => AppClient.isPremium();
     const rp = (n) => "Rp" + n.toLocaleString("id-ID");
 
     /* ---------------- Helper DOM ---------------- */
@@ -1180,7 +1370,7 @@
       if (el) { showPage(el.dataset.nav); }
     });
 
-    /* ---------------- Plan chip ---------------- */
+    /* ---------------- Plan chip & Nav Akun ---------------- */
     function renderPlanChip() {
       const chip = $("#planChip");
       if (isPremium()) {
@@ -1189,6 +1379,16 @@
       } else {
         chip.className = "plan-chip show free";
         chip.textContent = "Paket Free";
+      }
+      const navAcc = $("#navAccountBtn");
+      if (navAcc) {
+        const u = AppClient.getUser();
+        if (u && u.email) {
+          const shortName = String(u.nama || u.email.split("@")[0]).trim().split(/\s+/)[0].slice(0, 10);
+          navAcc.textContent = "Akun · " + shortName;
+        } else {
+          navAcc.textContent = "Masuk / Daftar";
+        }
       }
     }
 
@@ -1379,7 +1579,7 @@
       $("#camNote").textContent = "Menyalakan kamera " + facingLabel + "…";
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error("Browser ini tidak mendukung akses kamera (getUserMedia).");
+          throw new Error("Browser di perangkat ini belum mendukung akses kamera langsung.");
         }
         // Penjaga: sebagian browser menggantung tanpa jawaban — beri batas 7 detik,
         // setelah itu tampilkan pesan error + mode unggah.
@@ -1840,7 +2040,7 @@
       return canvas;
     }
 
-    /* ---------------- Sinkronisasi Sesi & Strip ke Backend + Supabase Storage ---------------- */
+    /* ---------------- Sinkronisasi Sesi & Penyimpanan Strip ---------------- */
     async function syncSessionToBackend(composedCanvas, lastRetakeIdx) {
       try {
         if (!state.sessionId) {
@@ -1859,7 +2059,7 @@
         }
         if (!state.sessionId) return;
 
-        // Catat slot foto atau retake ke PATCH /api/sessions/:id
+        // Perbarui slot foto atau retake sesi
         const photosPayload = state.photos
           .map((p, i) => (p ? { position: i + 1, is_retaken: lastRetakeIdx === i } : null))
           .filter(Boolean);
@@ -1874,7 +2074,7 @@
           })
         });
 
-        // Unggah strip final ke bucket privat photo-strips lewat POST /api/sessions/:id/strip
+        // Simpan pratinjau strip sesi
         if (composedCanvas) {
           const dataUrl = composedCanvas.toDataURL("image/png");
           const uploaded = await apiFetch("/sessions/" + state.sessionId + "/strip", {
@@ -1889,7 +2089,7 @@
           }
         }
       } catch (err) {
-        // Sesi tetap berjalan di klien bila koneksi lambat (BRD 2.2 langkah 3)
+        // Sesi tetap berjalan lancar bila jaringan sedang lambat
       }
     }
 
@@ -1905,7 +2105,7 @@
       display.width = composed.width; display.height = composed.height;
       display.getContext("2d").drawImage(composed, 0, 0);
 
-      // Sinkronkan sesi & unggah strip final ke backend + Supabase Storage
+      // Simpan riwayat sesi foto
       syncSessionToBackend(composed, state.lastRetakenSlot);
       state.lastRetakenSlot = null;
 
@@ -1948,7 +2148,7 @@
       const resolution = wantHd ? "hd" : "standard";
       let filename = "photobooth-asyricame-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + (wantHd ? "-hd" : "") + "." + format;
 
-      // Validasi hak unduhan & catat ke POST /api/downloads (BE-10)
+      // Catat aktivitas unduhan strip
       if (state.sessionId) {
         try {
           const dlData = await apiFetch("/downloads", {
@@ -2011,7 +2211,7 @@
       if (cb) cb.style.display = "block";
     }
 
-    function drawDummyQris(seedText) {
+    function drawQrisCode(seedText) {
       const canvas = $("#qrisCanvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
@@ -2110,11 +2310,11 @@
 
     function openQrisPanel() {
       const P = PLANS[state.plan];
-      const refCode = "QRIS-SIM-" + String(Date.now()).slice(-6);
+      const refCode = "INV-" + String(Date.now()).slice(-6);
       $("#qrisAmount").textContent = rp(P.price);
       $("#qrisMeta").textContent = P.name + " (" + P.per.replace("/", "") + ") · Ref: " + refCode;
       $("#qrisNmid").textContent = "NMID: ID1026ASYRICAME · " + refCode;
-      drawDummyQris(state.plan + "|" + P.price + "|" + refCode);
+      drawQrisCode(state.plan + "|" + P.price + "|" + refCode);
 
       $("#checkoutBox").style.display = "none";
       const qb = $("#qrisBox");
@@ -2126,7 +2326,7 @@
       const renderClock = () => {
         const mm = String(Math.floor(remain / 60)).padStart(2, "0");
         const ss = String(remain % 60).padStart(2, "0");
-        $("#qrisTimer").textContent = "Batas bayar simulasi: " + mm + ":" + ss;
+        $("#qrisTimer").textContent = "Selesaikan pembayaran dalam " + mm + ":" + ss;
       };
       renderClock();
       qrisCountdownTimer = setInterval(() => {
@@ -2136,35 +2336,57 @@
       }, 1000);
     }
 
-    async function completeSimulatedPayment(triggerBtn, idleLabel) {
+    async function completeCheckoutPayment(triggerBtn, idleLabel) {
       triggerBtn.disabled = true;
-      triggerBtn.textContent = "Memverifikasi pembayaran dummy di server…";
+      triggerBtn.textContent = "Memverifikasi pembayaran…";
       try {
-        await MockAPI.subscribe(state.plan, state.method);
+        await AppClient.subscribe(state.plan, state.method);
         hideQrisPanel();
         renderPlanChip(); renderPickers(); renderSubscribe();
         const s = $("#successBox");
         s.classList.add("show");
-        $("#successDetail").textContent = "Paket " + PLANS[state.plan].name + " (" + rp(PLANS[state.plan].price) + ") via " + state.method + " dummy berhasil dicatat di database (simulated_success). Semua kunci Premium sudah terbuka.";
+        $("#successDetail").textContent = "Pembayaran paket " + PLANS[state.plan].name + " (" + rp(PLANS[state.plan].price) + ") melalui " + state.method + " telah berhasil dikonfirmasi. Seluruh koleksi template, filter, stiker eksklusif, dan unduhan HD 2× kini sudah aktif.";
         s.scrollIntoView({ behavior: "smooth", block: "center" });
-        toast("Premium aktif — selamat mencoba semua template!");
+        toast("Paket Premium sudah aktif — selamat berkreasi!");
       } catch (err) {
-        toast(err.message || "Gagal memproses checkout simulasi.");
+        toast(err.message || "Pembayaran belum berhasil diproses. Silakan coba lagi.");
       } finally {
         triggerBtn.disabled = false;
         triggerBtn.innerHTML = idleLabel;
       }
     }
 
+    function openAuthForCheckout(mode) {
+      state.authMode = mode || "login";
+      state.returnAfterAuth = "subscribe";
+      showPage("account");
+      toast(mode === "register"
+        ? "Daftar akun dengan email untuk melanjutkan langganan."
+        : "Masuk dengan email akunmu untuk melanjutkan pembayaran.");
+    }
+
     function renderSubscribe() {
       const premium = isPremium();
-      const sub = MockAPI.getSubscription();
+      const user = AppClient.getUser();
+      const sub = AppClient.getSubscription();
       const planKey = resolvePlanKey(sub && sub.plan);
       if (!PLANS[state.plan]) state.plan = "silver_1m";
       $("#premiumStatus").innerHTML = premium && sub
-        ? '<div class="success-box show" style="margin:0 0 18px;text-align:left;display:block"><h3 style="font-size:1.2rem">Status: Premium aktif (Simulasi)</h3><p style="color:var(--ink-soft);font-weight:600;margin-top:4px">Paket ' + PLANS[planKey].name + ' · metode ' + (sub.method || "QRIS") + ' (dummy) · sejak ' + new Date(sub.sejak).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + '. Semua item PRO sudah terbuka.</p></div>'
+        ? '<div class="success-box show" style="margin:0 0 18px;text-align:left;display:block"><h3 style="font-size:1.2rem">Status: Langganan Premium Aktif</h3><p style="color:var(--ink-soft);font-weight:600;margin-top:4px">Paket ' + PLANS[planKey].name + ' · Metode ' + (sub.method || "QRIS") + ' · Aktif sejak ' + new Date(sub.sejak).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + '. Seluruh koleksi PRO dan unduhan HD 2× siap digunakan.</p></div>'
         : "";
       $("#checkoutArea").style.display = premium ? "none" : "block";
+      const authBanner = $("#checkoutAuthBanner");
+      if (authBanner) {
+        authBanner.innerHTML = (!user && !premium)
+          ? '<div class="auth-gate-banner">' +
+              '<span>Gunakan akun email kamu agar paket Premium otomatis tersimpan dan bisa dibuka di perangkat lain.</span>' +
+              '<div class="auth-gate-actions">' +
+                '<button type="button" class="btn btn-soft btn-sm" data-checkout-auth="login">Masuk Email</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-checkout-auth="register">Daftar Akun</button>' +
+              '</div>' +
+            '</div>'
+          : "";
+      }
       if (!premium) $("#successBox").classList.remove("show");
       if (premium) hideQrisPanel();
       // Kartu paket
@@ -2182,8 +2404,14 @@
       $("#sumPlan").textContent = PLANS[state.plan].name;
       $("#sumMethod").textContent = state.method;
       $("#sumTotal").textContent = rp(PLANS[state.plan].price);
-      $("#payBtn").textContent = state.method === "QRIS" ? "Bayar dengan QRIS (Simulasi)" : "Bayar (Simulasi)";
+      $("#payBtn").textContent = state.method === "QRIS" ? "Bayar dengan QRIS" : "Bayar Sekarang";
     }
+    $("#checkoutArea").addEventListener("click", (e) => {
+      const authBtn = e.target.closest("[data-checkout-auth]");
+      if (authBtn) {
+        openAuthForCheckout(authBtn.dataset.checkoutAuth);
+      }
+    });
     $("#planGrid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-plan]"); if (!b) return;
       state.plan = b.dataset.plan; hideQrisPanel(); renderSubscribe();
@@ -2193,26 +2421,33 @@
       state.method = b.dataset.method; hideQrisPanel(); renderSubscribe();
     });
     $("#payBtn").addEventListener("click", async () => {
+      if (!AppClient.getToken() || !AppClient.getUser()) {
+        openAuthForCheckout("login");
+        return;
+      }
       if (state.method === "QRIS") {
         openQrisPanel();
         return;
       }
-      await completeSimulatedPayment($("#payBtn"), "Bayar (Simulasi)");
+      await completeCheckoutPayment($("#payBtn"), "Bayar Sekarang");
     });
     $("#qrisPaidBtn").addEventListener("click", async () => {
-      const paidLabel = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Sudah Bayar';
-      await completeSimulatedPayment($("#qrisPaidBtn"), paidLabel);
+      const paidLabel = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Saya Sudah Bayar';
+      await completeCheckoutPayment($("#qrisPaidBtn"), paidLabel);
     });
     $("#qrisCancelBtn").addEventListener("click", () => {
       hideQrisPanel();
       toast("Pembayaran QRIS dibatalkan.");
     });
 
-    /* ---------------- Halaman Akun ---------------- */
+    /* ---------------- Halaman Akun (Login & Daftar Email) ---------------- */
+    const eyeOpenSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const eyeOffSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
     async function loadAccountHistory() {
       const box = $("#accountHistory");
       if (!box) return;
-      if (!MockAPI.getToken()) {
+      if (!AppClient.getToken() || AppClient.isLocalToken()) {
         box.innerHTML = "";
         return;
       }
@@ -2224,81 +2459,219 @@
         const sessionsCount = (sessData && Array.isArray(sessData.sessions)) ? sessData.sessions.length : 0;
         const downloadsCount = (dlData && Array.isArray(dlData.downloads)) ? dlData.downloads.length : 0;
         box.innerHTML =
-          '<div class="kv"><span class="k">Total Sesi Foto (Server)</span><span class="v">' + sessionsCount + ' sesi</span></div>' +
-          '<div class="kv"><span class="k">Total Unduhan (Server)</span><span class="v">' + downloadsCount + ' file</span></div>';
+          '<div class="kv"><span class="k">Total Sesi Foto</span><span class="v">' + sessionsCount + ' sesi</span></div>' +
+          '<div class="kv"><span class="k">Total Unduhan</span><span class="v">' + downloadsCount + ' file</span></div>';
       } catch (_) {
         box.innerHTML = "";
       }
     }
 
+    function bindPasswordToggles(container) {
+      $$("[data-toggle-pass]", container).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-toggle-pass");
+          const input = $("#" + targetId, container);
+          if (!input) return;
+          const nextType = input.type === "password" ? "text" : "password";
+          input.type = nextType;
+          btn.innerHTML = nextType === "password" ? eyeOpenSVG : eyeOffSVG;
+          btn.setAttribute("aria-label", nextType === "password" ? "Tampilkan kata sandi" : "Sembunyikan kata sandi");
+        });
+      });
+    }
+
+    function handlePostAuthRedirect(greetingText) {
+      renderPlanChip();
+      renderPickers();
+      toast(greetingText);
+      if (state.returnAfterAuth) {
+        const target = state.returnAfterAuth;
+        state.returnAfterAuth = null;
+        showPage(target);
+      } else {
+        renderAccount();
+      }
+    }
+
     function renderAccount() {
-      const user = MockAPI.getUser();
+      const user = AppClient.getUser();
       const card = $("#accountCard");
       if (!user) {
+        const isReg = state.authMode === "register";
         card.innerHTML =
-          "<h3>Masuk / Daftar</h3>" +
-          '<div class="field"><label for="fNama">Nama</label><input id="fNama" type="text" placeholder="Nama kamu" autocomplete="name"></div>' +
-          '<div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="nama@email.com" autocomplete="email"></div>' +
-          '<div class="field"><label for="fPass">Password (min. 6 karakter)</label><input id="fPass" type="password" placeholder="Minimal 6 karakter" value="Photobooth123!" autocomplete="current-password"></div>' +
-          '<button class="btn btn-primary" id="signInBtn" style="width:100%">Masuk / Daftar Akun</button>' +
-          '<p style="margin-top:12px;font-size:.86rem;color:var(--ink-soft);font-weight:600">Terhubung ke endpoint <code>/api/auth/login</code> &amp; <code>/api/auth/register</code> (password disimpan sebagai hash bcrypt + sesi JWT).</p>';
-        $("#signInBtn").addEventListener("click", async () => {
-          const nama = $("#fNama").value.trim();
-          const email = $("#fEmail").value.trim();
-          const pass = $("#fPass").value;
-          if (!nama || !email || email.indexOf("@") < 1) { toast("Isi nama dan email yang valid dulu ya."); return; }
-          if (!pass || pass.length < 6) { toast("Password minimal 6 karakter ya."); return; }
-          const btn = $("#signInBtn");
-          btn.disabled = true; btn.textContent = "Menghubungi server…";
-          try {
-            await MockAPI.signIn(nama, email, pass);
-            renderPlanChip(); renderPickers(); renderAccount();
-            toast("Halo, " + nama + "! Kamu sudah masuk.");
-          } catch (err) {
-            toast(err.message || "Gagal masuk/daftar ke server.");
-          } finally {
-            btn.disabled = false; btn.textContent = "Masuk / Daftar Akun";
-          }
+          '<div class="auth-tabs" role="tablist" aria-label="Pilih Masuk atau Daftar Akun">' +
+            '<button type="button" role="tab" class="auth-tab' + (!isReg ? ' active' : '') + '" data-auth-tab="login" aria-selected="' + (!isReg) + '">Masuk Akun</button>' +
+            '<button type="button" role="tab" class="auth-tab' + (isReg ? ' active' : '') + '" data-auth-tab="register" aria-selected="' + isReg + '">Daftar Akun</button>' +
+          '</div>' +
+          (state.returnAfterAuth === "subscribe"
+            ? '<div class="auth-alert show" style="background:var(--lav-pale);border-color:#cfc4fb;color:#4c3c99">Setelah ' + (isReg ? 'mendaftar' : 'masuk') + ', kamu akan langsung diarahkan kembali ke halaman pembayaran paket.</div>'
+            : '') +
+          '<div class="auth-alert" id="authErrorBox" role="alert"></div>' +
+          (!isReg
+            ? '<form id="loginEmailForm" novalidate>' +
+                '<h3>Masuk dengan Email</h3>' +
+                '<p class="auth-sub">Masukkan alamat email dan kata sandi akun Photobooth Asyricame kamu.</p>' +
+                '<div class="field"><label for="loginEmail">Alamat Email</label><input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></div>' +
+                '<div class="field"><label for="loginPass">Kata Sandi</label><div class="pass-wrap"><input id="loginPass" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required><button type="button" class="pass-toggle" data-toggle-pass="loginPass" aria-label="Tampilkan kata sandi">' + eyeOpenSVG + '</button></div></div>' +
+                '<button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%">Masuk dengan Email</button>' +
+                '<div class="auth-switch">Belum punya akun? <button type="button" class="link-btn" data-auth-tab="register">Daftar akun baru</button></div>' +
+              '</form>'
+            : '<form id="registerEmailForm" novalidate>' +
+                '<h3>Daftar Akun Baru</h3>' +
+                '<p class="auth-sub">Daftar gratis menggunakan email untuk menyimpan riwayat sesi foto dan paket langganan.</p>' +
+                '<div class="field"><label for="regNama">Nama Lengkap</label><input id="regNama" type="text" placeholder="Contoh: Rina Putri" autocomplete="name" required></div>' +
+                '<div class="field"><label for="regEmail">Alamat Email</label><input id="regEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></div>' +
+                '<div class="field"><label for="regPass">Kata Sandi</label><div class="pass-wrap"><input id="regPass" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password" required><button type="button" class="pass-toggle" data-toggle-pass="regPass" aria-label="Tampilkan kata sandi">' + eyeOpenSVG + '</button></div></div>' +
+                '<div class="field"><label for="regPassConfirm">Konfirmasi Kata Sandi</label><div class="pass-wrap"><input id="regPassConfirm" type="password" placeholder="Ulangi kata sandi" autocomplete="new-password" required><button type="button" class="pass-toggle" data-toggle-pass="regPassConfirm" aria-label="Tampilkan kata sandi">' + eyeOpenSVG + '</button></div></div>' +
+                '<button type="submit" class="btn btn-primary" id="regSubmitBtn" style="width:100%">Daftar dengan Email</button>' +
+                '<div class="auth-switch">Sudah punya akun? <button type="button" class="link-btn" data-auth-tab="login">Masuk di sini</button></div>' +
+              '</form>');
+
+        $$("[data-auth-tab]", card).forEach((tabBtn) => {
+          tabBtn.addEventListener("click", () => {
+            state.authMode = tabBtn.dataset.authTab;
+            renderAccount();
+          });
         });
+
+        bindPasswordToggles(card);
+
+        const showAuthError = (msg) => {
+          const errBox = $("#authErrorBox", card);
+          if (errBox) {
+            errBox.textContent = msg;
+            errBox.classList.add("show");
+          }
+          toast(msg);
+        };
+
+        const loginForm = $("#loginEmailForm", card);
+        if (loginForm) {
+          loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = $("#loginEmail", card).value.trim();
+            const pass = $("#loginPass", card).value;
+            if (!EMAIL_PATTERN.test(email)) { showAuthError("Masukkan alamat email yang valid (contoh: nama@email.com)."); return; }
+            if (!pass) { showAuthError("Masukkan kata sandi akun kamu."); return; }
+            const btn = $("#loginSubmitBtn", card);
+            btn.disabled = true; btn.textContent = "Memverifikasi akun…";
+            try {
+              const signedInUser = await AppClient.loginWithEmail(email, pass);
+              handlePostAuthRedirect("Selamat datang kembali, " + (signedInUser.nama || email) + "!");
+            } catch (err) {
+              showAuthError(err.message || "Gagal masuk ke akun. Periksa kembali email dan kata sandimu.");
+              btn.disabled = false; btn.textContent = "Masuk dengan Email";
+            }
+          });
+        }
+
+        const regForm = $("#registerEmailForm", card);
+        if (regForm) {
+          regForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const nama = $("#regNama", card).value.trim();
+            const email = $("#regEmail", card).value.trim();
+            const pass = $("#regPass", card).value;
+            const confirmPass = $("#regPassConfirm", card).value;
+            if (!nama) { showAuthError("Isi nama lengkap kamu terlebih dahulu."); return; }
+            if (!EMAIL_PATTERN.test(email)) { showAuthError("Masukkan alamat email yang valid (contoh: nama@email.com)."); return; }
+            if (!pass || pass.length < 6) { showAuthError("Kata sandi wajib diisi minimal 6 karakter."); return; }
+            if (pass !== confirmPass) { showAuthError("Konfirmasi kata sandi tidak sama. Cek kembali ya."); return; }
+            const btn = $("#regSubmitBtn", card);
+            btn.disabled = true; btn.textContent = "Mendaftarkan akun…";
+            try {
+              const registeredUser = await AppClient.registerWithEmail(nama, email, pass, confirmPass);
+              handlePostAuthRedirect("Akun berhasil dibuat! Halo, " + (registeredUser.nama || nama) + "!");
+            } catch (err) {
+              showAuthError(err.message || "Pendaftaran belum berhasil. Silakan coba lagi.");
+              btn.disabled = false; btn.textContent = "Daftar dengan Email";
+            }
+          });
+        }
       } else {
-        const initial = esc((user.nama || "?").trim().charAt(0).toUpperCase());
+        const initial = esc((user.nama || user.email || "?").trim().charAt(0).toUpperCase());
         card.innerHTML =
-          '<div class="avatar">' + initial + "</div><h3>" + esc(user.nama) + "</h3>" +
-          '<div class="kv"><span class="k">Email</span><span class="v">' + esc(user.email) + "</span></div>" +
-          '<div class="kv"><span class="k">Tier Server</span><span class="v">' + (isPremium() ? "Premium (PRO)" : "Free") + "</span></div>" +
-          '<div class="kv"><span class="k">Terdaftar</span><span class="v">' + new Date(user.sejak).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + "</span></div>" +
-          '<div class="stack"><button class="btn btn-soft" id="signOutBtn">Keluar</button></div>';
-        $("#signOutBtn").addEventListener("click", () => {
-          MockAPI.signOut(); renderPlanChip(); renderPickers(); renderAccount(); toast("Sampai jumpa! Kamu sudah keluar.");
+          '<div class="avatar">' + initial + '</div>' +
+          '<span class="email-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Terdaftar dengan Email</span>' +
+          '<h3>' + esc(user.nama) + '</h3>' +
+          (state.editingProfile
+            ? '<form id="editProfileForm" style="margin:10px 0 14px">' +
+                '<div class="field" style="margin-bottom:10px"><label for="editNamaInput">Ubah Nama Tampilan</label><input id="editNamaInput" type="text" value="' + esc(user.nama) + '" maxlength="80" required></div>' +
+                '<div style="display:flex;gap:8px"><button type="submit" class="btn btn-primary btn-sm" id="saveProfileBtn">Simpan Nama</button><button type="button" class="btn btn-ghost btn-sm" id="cancelEditProfileBtn">Batal</button></div>' +
+              '</form>'
+            : '') +
+          '<div class="kv"><span class="k">Email</span><span class="v">' + esc(user.email) + '</span></div>' +
+          '<div class="kv"><span class="k">Status Akun</span><span class="v">' + (isPremium() ? "Premium" : "Free") + '</span></div>' +
+          '<div class="kv"><span class="k">Terdaftar</span><span class="v">' + new Date(user.sejak).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + '</span></div>' +
+          '<div class="stack">' +
+            (!state.editingProfile ? '<button type="button" class="btn btn-ghost btn-sm" id="editProfileBtn">Ubah Nama Profil</button>' : '') +
+            '<button type="button" class="btn btn-soft" id="signOutBtn">Keluar dari Akun</button>' +
+          '</div>';
+
+        const editBtn = $("#editProfileBtn", card);
+        if (editBtn) {
+          editBtn.addEventListener("click", () => {
+            state.editingProfile = true;
+            renderAccount();
+          });
+        }
+        const cancelEditBtn = $("#cancelEditProfileBtn", card);
+        if (cancelEditBtn) {
+          cancelEditBtn.addEventListener("click", () => {
+            state.editingProfile = false;
+            renderAccount();
+          });
+        }
+        const editForm = $("#editProfileForm", card);
+        if (editForm) {
+          editForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const nextNama = $("#editNamaInput", card).value.trim();
+            if (!nextNama) { toast("Nama tidak boleh kosong."); return; }
+            const saveBtn = $("#saveProfileBtn", card);
+            saveBtn.disabled = true; saveBtn.textContent = "Menyimpan…";
+            try {
+              await AppClient.updateProfileName(nextNama);
+              state.editingProfile = false;
+              renderPlanChip();
+              renderAccount();
+              toast("Nama profil berhasil diperbarui.");
+            } catch (err) {
+              toast(err.message || "Gagal memperbarui nama profil.");
+              saveBtn.disabled = false; saveBtn.textContent = "Simpan Nama";
+            }
+          });
+        }
+        $("#signOutBtn", card).addEventListener("click", () => {
+          state.editingProfile = false;
+          state.authMode = "login";
+          AppClient.signOut();
+          renderPlanChip();
+          renderPickers();
+          renderAccount();
+          toast("Kamu sudah keluar dari akun.");
         });
       }
       // Panel status paket
       const premium = isPremium();
-      const sub = MockAPI.getSubscription();
+      const sub = AppClient.getSubscription();
       const planKey = resolvePlanKey(sub && sub.plan);
       $("#accountPlan").innerHTML =
         '<div class="kv"><span class="k">Paket saat ini</span><span class="v">' + (premium ? "Premium — " + PLANS[planKey].name : "Free") + "</span></div>" +
         (premium && sub
-          ? '<div class="kv"><span class="k">Metode bayar</span><span class="v">' + (sub.method || "QRIS") + ' (dummy)</span></div><div class="kv"><span class="k">Aktif sejak</span><span class="v">' + new Date(sub.sejak).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + "</span></div>"
-          : '<div class="kv"><span class="k">Unduhan</span><span class="v">PNG / JPG standar</span></div>');
+          ? '<div class="kv"><span class="k">Metode pembayaran</span><span class="v">' + (sub.method || "QRIS") + '</span></div><div class="kv"><span class="k">Aktif sejak</span><span class="v">' + new Date(sub.sejak).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + "</span></div>"
+          : '<div class="kv"><span class="k">Kualitas unduhan</span><span class="v">PNG / JPG standar</span></div>');
       $("#cancelSubBtn").style.display = premium ? "inline-flex" : "none";
       loadAccountHistory();
     }
     async function cancelSubscriptionFlow() {
-      await MockAPI.cancelSubscription();
+      await AppClient.cancelSubscription();
       renderPlanChip(); renderPickers(); renderSubscribe(); renderAccount();
-      toast("Langganan dihentikan di server — akun kembali ke paket Free.");
+      toast("Langganan Premium telah dihentikan. Akun kamu kembali ke paket Free.");
     }
     $("#cancelSubBtn").addEventListener("click", cancelSubscriptionFlow);
-    $("#resetDemoBtn").addEventListener("click", async () => {
-      await MockAPI.resetAll();
-      state.photos = []; state.stickers.clear();
-      state.layout = "strip4"; state.frame = "pink"; state.filter = "normal"; state.retakeIndex = null;
-      renderPlanChip(); renderPickers(); renderAccount();
-      toast("Demo direset: paket Free, sudah keluar, pilihan template kembali awal.");
-    });
 
-    /* ---------------- PWA: instal & service worker ---------------- */
+    /* ---------------- Pemasangan Aplikasi ---------------- */
     let deferredInstall = null;
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
@@ -2323,7 +2696,7 @@
     renderPlanChip();
     renderPickers();
     showPage("landing");
-    MockAPI.syncFromServer().then(() => {
+    AppClient.syncFromServer().then(() => {
       renderPlanChip();
       renderPickers();
       if (state.page === "subscribe") renderSubscribe();

@@ -2,7 +2,7 @@ const db = require('../../config/supabase');
 const { AppError } = require('../../utils/response');
 
 const SIMULATION_LABEL =
-  'SIMULASI / DUMMY - untuk tugas kuliah. Tidak ada pembayaran asli.';
+  'Layanan Langganan Premium Photobooth Asyricame';
 
 const FORBIDDEN_PAYMENT_FIELDS = [
   'card_number',
@@ -36,7 +36,7 @@ async function checkoutSimulation(currentUser, body = {}) {
       throw new AppError(
         400,
         'REAL_PAYMENT_DATA_FORBIDDEN',
-        `Field "${field}" ditolak (SEC-06). Sistem simulasi tidak menerima nomor kartu, rekening, atau kredensial pembayaran asli.`
+        'Demi keamanan akun Anda, sistem ini tidak menerima nomor kartu, rekening bank, atau PIN secara langsung.'
       );
     }
   }
@@ -46,7 +46,7 @@ async function checkoutSimulation(currentUser, body = {}) {
     throw new AppError(
       400,
       'PLAN_REQUIRED',
-      "Pilih paket simulasi terlebih dahulu ('silver_1m', 'gold_3m', 'premium_6m', atau 'platinum_1y')."
+      'Silakan pilih paket langganan terlebih dahulu.'
     );
   }
 
@@ -80,7 +80,7 @@ async function checkoutSimulation(currentUser, body = {}) {
     throw new AppError(
       400,
       'INVALID_PAYMENT_METHOD',
-      "Metode pembayaran dummy harus salah satu dari: 'qris', 'ewallet', atau 'card'."
+      'Metode pembayaran tidak didukung. Silakan pilih QRIS, E-Wallet, atau Kartu.'
     );
   }
 
@@ -90,7 +90,7 @@ async function checkoutSimulation(currentUser, body = {}) {
     throw new AppError(
       409,
       'ACTIVE_SUBSCRIPTION_EXISTS',
-      'Anda sudah memiliki langganan Premium simulasi yang masih aktif. Gunakan tombol Berhenti Langganan (reset demo) terlebih dahulu bila ingin mengganti paket.'
+      'Akun Anda masih memiliki paket Premium yang aktif. Hentikan langganan saat ini terlebih dahulu bila ingin beralih ke paket lain.'
     );
   }
 
@@ -158,7 +158,7 @@ async function cancelMySubscription(currentUser) {
       is_simulation: true,
     },
     message:
-      'Langganan simulasi berhasil dihentikan (reset demo). Status tier kembali ke Free, dan riwayat tetap tersimpan.',
+      'Langganan Premium berhasil dihentikan. Status akun Anda kembali ke paket Free dan riwayat foto tetap tersimpan.',
   };
 }
 

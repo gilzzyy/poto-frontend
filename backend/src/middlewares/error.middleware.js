@@ -5,14 +5,14 @@ function notFoundHandler(req, res) {
     res,
     404,
     'ENDPOINT_NOT_FOUND',
-    `Endpoint ${req.method} ${req.originalUrl} tidak ditemukan.`
+    'Layanan yang diminta tidak ditemukan.'
   );
 }
 
 // eslint-disable-next-line no-unused-vars
 function errorHandler(err, req, res, next) {
   if (err && err.type === 'entity.parse.failed') {
-    return sendError(res, 400, 'INVALID_JSON', 'Body JSON tidak valid.');
+    return sendError(res, 400, 'INVALID_JSON', 'Format permintaan tidak valid.');
   }
 
   const statusCode = err.statusCode || 500;
@@ -20,7 +20,7 @@ function errorHandler(err, req, res, next) {
   const message =
     err.isOperational || statusCode < 500
       ? err.message
-      : 'Terjadi kesalahan internal pada server.';
+      : 'Terjadi kendala sementara pada layanan. Silakan coba lagi.';
 
   return sendError(res, statusCode, code, message);
 }
